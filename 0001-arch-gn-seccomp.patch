@@ -1,0 +1,47 @@
+--- a/BUILD.gn
++++ b/BUILD.gn
+@@ -18,9 +18,6 @@
+     ":libdisks",
+     ":libdisks-adaptors",
+   ]
+-  if (use.seccomp) {
+-    deps += [ ":install_seccomp_policies" ]
+-  }
+   if (use.fuzzer) {
+     deps += [
+       ":cros-disks_filesystem_label_fuzzer",
+@@ -167,34 +164,6 @@
+   }
+ }
+ 
+-if (use.seccomp) {
+-  install_config("install_seccomp_policies") {
+-    arch = getenv("ARCH")
+-    sources = [
+-      "seccomp_policy/archivemount-seccomp-$arch.policy",
+-      "seccomp_policy/drivefs-seccomp-$arch.policy",
+-      "seccomp_policy/fusebox-seccomp-$arch.policy",
+-      "seccomp_policy/mkfs-seccomp-$arch.policy",
+-      "seccomp_policy/mount-zip-seccomp-$arch.policy",
+-      "seccomp_policy/rar2fs-seccomp-$arch.policy",
+-      "seccomp_policy/smbfs-seccomp-$arch.policy",
+-    ]
+-
+-    # NOSORT
+-    outputs = [
+-      "archivemount-seccomp.policy",
+-      "drivefs-seccomp.policy",
+-      "fusebox-seccomp.policy",
+-      "mkfs-seccomp.policy",
+-      "mount-zip-seccomp.policy",
+-      "rar2fs-seccomp.policy",
+-      "smbfs-seccomp.policy",
+-    ]
+-
+-    install_path = "seccomp_policy"
+-  }
+-}
+-
+ if (use.fuzzer) {
+   pkg_config("fuzzed_data_config") {
+     pkg_deps = [ "libchrome-test" ]
